@@ -91,6 +91,12 @@ details p{margin-top:10px;color:var(--cinza);font-size:.95rem}
 .fixo .btn{padding:14px 18px;font-size:1.05rem;max-width:720px;margin:0 auto}
 .btn-de{display:block;text-align:center;font-size:.9rem;color:#e8dcf0;margin-bottom:8px}.btn-de s{color:#ff9d9d}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','583927343954755');
+fbq('track','PageView');
+</script>
 </head>
 <body>
 
@@ -299,7 +305,7 @@ details p{margin-top:10px;color:var(--cinza);font-size:.95rem}
 <script>
   // COLE AQUI O LINK DO CHECKOUT (Cakto, Kiwify, Hotmart...)
   var CHECKOUT_URL = "https://pay.cakto.com.br/33wjdev_1465598";
-  document.querySelectorAll('[data-checkout]').forEach(function(a){ a.href = CHECKOUT_URL; });
+  document.querySelectorAll('[data-checkout]').forEach(function(a){ a.href = CHECKOUT_URL; a.addEventListener('click', function(){ try{ fbq('track','InitiateCheckout'); }catch(e){} }); });
 </script>
 </body>
 </html>
