@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code sem codar | Mini curso em PDF</title>
+<meta name="description" content="Mini curso em PDF com 90 páginas: do zero ao primeiro projeto com o Claude e o Claude Code, sem saber programar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --roxo:#2d1a3d; --roxo2:#4a2a63; --laranja:#ff8a2b; --creme:#fff9f2;
+  --pessego:#ffe3c9; --texto:#241830; --cinza:#6d6277; --verde:#1f9d6b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--creme);color:var(--texto);line-height:1.55;padding-bottom:84px}
+h1,h2,h3{font-family:'Fredoka','Nunito',system-ui,sans-serif;line-height:1.15}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+.tag{display:inline-block;background:var(--laranja);color:var(--roxo);font-family:'Fredoka',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.06em;padding:6px 14px;border-radius:99px;text-transform:uppercase}
+.btn{display:block;text-align:center;background:var(--laranja);color:var(--roxo);font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.2rem;padding:18px 22px;border-radius:16px;text-decoration:none;box-shadow:0 6px 0 #c9661a;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c9661a}
+.mini{font-size:.85rem;color:var(--cinza);text-align:center;margin-top:12px}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#2d1a3d,#3d2250);color:#fff;padding:36px 0 48px}
+.hero h1{font-size:clamp(2.4rem,9vw,3.6rem);margin:16px 0 10px}
+.hero h1 span{color:var(--laranja)}
+.hero p.sub{font-size:1.1rem;color:#e8dcf0;margin-bottom:22px}
+.hero-row{display:flex;align-items:center;gap:14px;margin:18px 0 26px}
+.hero-row svg{width:96px;flex:none}
+.hero-row p{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem}
+.hero-row b{color:var(--laranja)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{background:rgba(255,255,255,.12);padding:6px 12px;border-radius:99px;font-size:.85rem;font-weight:600}
+.hero .mini{color:#cdbfdb}
+
+/* cards */
+h2{font-size:1.8rem;margin-bottom:14px}
+h2 em{font-style:normal;color:var(--laranja)}
+.lead{color:var(--cinza);margin-bottom:22px}
+.antes-depois{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
+.ad{flex:1;border-radius:18px;padding:18px 14px;text-align:center;font-weight:600}
+.ad.a{background:#fff;border:2px solid #eadfd2;color:var(--cinza)}
+.ad.d{background:var(--roxo);color:#fff}
+.ad small{display:block;font-family:'Fredoka',sans-serif;font-size:1rem;margin-bottom:4px}
+.ad.d small{color:var(--laranja)}
+.seta{font-size:1.8rem;color:var(--laranja);font-weight:800}
+
+.grid{display:grid;gap:12px}
+.card{background:#fff;border:1px solid #eadfd2;border-radius:18px;padding:16px 18px}
+.card h3{font-size:1.1rem;margin-bottom:4px}
+.card p{font-size:.95rem;color:var(--cinza)}
+.ok{display:grid;gap:10px;margin-top:6px}
+.ok li{list-style:none;background:#fff;border:1px solid #eadfd2;border-radius:14px;padding:12px 14px 12px 44px;position:relative;font-weight:600}
+.ok li:before{content:"✓";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--laranja);color:var(--roxo);font-weight:800;display:grid;place-items:center;font-size:.85rem}
+
+.escuro{background:var(--roxo);color:#fff}
+.escuro .lead{color:#d8cbe4}
+.parte{background:rgba(255,255,255,.07);border-radius:18px;padding:18px;margin-bottom:12px}
+.parte .n{font-family:'Fredoka',sans-serif;color:var(--laranja);font-weight:600;font-size:.85rem;letter-spacing:.08em}
+.parte h3{font-size:1.25rem;margin:2px 0 6px}
+.parte ul{padding-left:18px;color:#e6dcef;font-size:.93rem}
+.parte li{margin:2px 0}
+
+.preco-box{background:#fff;border:3px solid var(--laranja);border-radius:24px;padding:26px 20px;text-align:center}
+.preco-box .por{font-size:.9rem;color:var(--cinza)}
+.preco-box .de{font-size:1.15rem;color:var(--cinza);margin-top:10px}.preco-box .de s{color:#c0392b;font-weight:800}
+.preco-box .valor{font-family:'Fredoka',sans-serif;font-size:3.4rem;font-weight:700;color:var(--roxo);line-height:1;margin:6px 0}
+.preco-box .valor small{font-size:1.2rem;vertical-align:top;margin-right:2px}
+.preco-box ul{list-style:none;text-align:left;margin:18px 0 22px;display:grid;gap:8px}
+.preco-box li{padding-left:28px;position:relative;font-weight:600;font-size:.95rem}
+.preco-box li:before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:800}
+
+.garantia{display:flex;gap:14px;align-items:flex-start;background:#e6f6ef;border-radius:18px;padding:18px}
+.garantia .sel{flex:none;width:52px;height:52px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.3rem}
+.garantia p{font-size:.95rem}
+
+details{background:#fff;border:1px solid #eadfd2;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--laranja);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--cinza);font-size:.95rem}
+
+.aviso{font-size:.78rem;color:var(--cinza);text-align:center;padding:26px 0 10px;border-top:1px solid #eadfd2;margin-top:10px}
+
+/* botão fixo no celular */
+.fixo{position:fixed;left:0;right:0;bottom:0;background:rgba(255,249,242,.96);backdrop-filter:blur(6px);padding:10px 16px;border-top:1px solid #eadfd2;z-index:10}
+.fixo .btn{padding:14px 18px;font-size:1.05rem;max-width:720px;margin:0 auto}
+.btn-de{display:block;text-align:center;font-size:.9rem;color:#e8dcf0;margin-bottom:8px}.btn-de s{color:#ff9d9d}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Mini curso completo em PDF</span>
+    <h1>Code <span>sem codar</span></h1>
+    <p class="sub">Do zero ao primeiro projeto com o Claude e o Claude Code, sem saber programar. Você aprende a pedir; ele escreve o código.</p>
+
+    <div class="hero-row">
+      <svg viewBox="0 0 120 150" aria-hidden="true">
+        <ellipse cx="60" cy="144" rx="30" ry="5" fill="#000" opacity=".2"/>
+        <rect x="42" y="106" width="12" height="28" rx="6" fill="#1c0f27"/>
+        <rect x="66" y="106" width="12" height="28" rx="6" fill="#1c0f27"/>
+        <path d="M22 78 Q8 76 10 58" stroke="#ff8a2b" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M98 70 Q114 66 108 46" stroke="#ff8a2b" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <line x1="60" y1="22" x2="60" y2="32" stroke="#1c0f27" stroke-width="4"/>
+        <circle cx="60" cy="14" r="8" fill="#ffd23f"/>
+        <rect x="20" y="28" width="80" height="84" rx="26" fill="#ff8a2b"/>
+        <rect x="30" y="40" width="60" height="52" rx="18" fill="#fff9f2"/>
+        <ellipse cx="47" cy="62" rx="5" ry="7" fill="#2d1a3d"/>
+        <ellipse cx="73" cy="62" rx="5" ry="7" fill="#2d1a3d"/>
+        <circle cx="45" cy="59" r="1.8" fill="#fff"/><circle cx="71" cy="59" r="1.8" fill="#fff"/>
+        <circle cx="38" cy="75" r="5" fill="#ffb98a"/><circle cx="82" cy="75" r="5" fill="#ffb98a"/>
+        <path d="M52 76 Q60 84 68 76" stroke="#2d1a3d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <p>Oi! Eu sou o <b>Mini</b>.<br>Vou te acompanhar pelas páginas.</p>
+    </div>
+
+    <div class="chips">
+      <span>90 páginas</span><span>21 capítulos</span><span>7 demonstrações</span><span>Bônus: 10 prompts + skills</span>
+    </div>
+
+    <span class="btn-de">De <s>R$ 49,90</s> por R$ 19,90 · preço de lançamento</span>
+    <a class="btn" href="#" data-checkout>Quero o Code sem codar por R$ 19,90</a>
+    <p class="mini">Pagamento seguro · Acesso imediato ao PDF</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Código parece <em>coisa de outro planeta</em>?</h2>
+    <p class="lead">Quase todo material sobre o Claude Code foi feito por programadores, para programadores: termos difíceis, tela preta, pressuposto em cima de pressuposto. Aqui é o contrário.</p>
+    <div class="antes-depois">
+      <div class="ad a"><small>Antes</small>“Isso é coisa de programador.”</div>
+      <div class="seta">→</div>
+      <div class="ad d"><small>Depois</small>“Eu sei pedir, e sei revisar.”</div>
+    </div>
+    <p class="mini">Cada ideia vem com um desenho, cada termo com uma explicação simples, e cada capítulo termina com algo que você faz sozinho.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>O que você vai <em>conseguir fazer</em></h2>
+    <ul class="ok">
+      <li>Criar sua conta e escolher o plano certo</li>
+      <li>Instalar o Claude Code, no Windows ou no Mac</li>
+      <li>Escrever pedidos claros que funcionam de primeira</li>
+      <li>Organizar seus arquivos para o Claude trabalhar bem</li>
+      <li>Gerar PDFs, catálogos, orçamentos e resumos</li>
+      <li>Criar páginas simples e vídeos curtos</li>
+      <li>Resolver erros sem entrar em pânico</li>
+      <li>Usar skills para dar superpoderes ao Claude</li>
+    </ul>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <h2>O que tem <em>dentro</em></h2>
+    <p class="lead">Três partes, do básico à prática, mais um bônus.</p>
+
+    <div class="parte">
+      <div class="n">PARTE 1</div>
+      <h3>Começando do zero</h3>
+      <ul>
+        <li>O que é o Claude (chat, aplicativo e Claude Code)</li>
+        <li>Criando sua conta, passo a passo</li>
+        <li>Os planos: qual vale a pena pra você</li>
+        <li>Instalando o Claude Code, sem susto</li>
+        <li>Você é o diretor + sua primeira conversa</li>
+        <li>A tela, as teclas e os comandos que importam</li>
+      </ul>
+    </div>
+
+    <div class="parte">
+      <div class="n">PARTE 2</div>
+      <h3>A arte de pedir</h3>
+      <ul>
+        <li>A esteira de produção de todo projeto</li>
+        <li>Fórmula do pedido: Onde, O quê, Como, Final</li>
+        <li>Pastas e material: uma gaveta por projeto</li>
+        <li>Técnicas que mudam o resultado (plano antes, exemplos, CLAUDE.md)</li>
+        <li>Galeria: pedido ruim x pedido bom</li>
+        <li>Revisar, ajustar, resolver erros e usar as permissões com segurança</li>
+      </ul>
+    </div>
+
+    <div class="parte">
+      <div class="n">PARTE 3</div>
+      <h3>Mão na massa: 7 demonstrações</h3>
+      <ul>
+        <li>Arrumar uma pasta bagunçada</li>
+        <li>Catálogo de produtos em PDF</li>
+        <li>Orçamento profissional em PDF</li>
+        <li>Resumo de documento longo</li>
+        <li>Controle de gastos com gráfico</li>
+        <li>Página de apresentação</li>
+        <li>Vídeo curto vertical</li>
+      </ul>
+    </div>
+
+    <div class="parte" style="background:rgba(255,138,43,.18)">
+      <div class="n">BÔNUS</div>
+      <h3>10 prompts prontos + skills</h3>
+      <ul>
+        <li>Pedidos para copiar, trocar o que está entre colchetes e usar</li>
+        <li>Guia das skills oficiais da Anthropic e duas famosas da comunidade</li>
+        <li>Mini dicionário, folha de cola e exercício final</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pra quem é <em>este material</em></h2>
+    <div class="grid">
+      <div class="card"><h3>Quem nunca programou</h3><p>Nenhum conhecimento prévio. Tudo é explicado em português simples.</p></div>
+      <div class="card"><h3>Donos de pequenos negócios e autônomos</h3><p>Catálogos, orçamentos, resumos e páginas, sem depender de ninguém.</p></div>
+      <div class="card"><h3>Quem já usa o Claude no chat</h3><p>E quer dar o próximo passo: deixar ele trabalhar dentro do seu computador.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="oferta">
+  <div class="wrap">
+    <div class="preco-box">
+      <span class="tag">Oferta de lançamento</span>
+      <p class="de">De <s>R$ 49,90</s> por apenas</p>
+      <div class="valor"><small>R$</small>19,90</div>
+      <ul>
+        <li>Pagamento único, sem mensalidade</li>
+        <li>PDF com 90 páginas, 21 capítulos</li>
+        <li>7 demonstrações completas, do pedido ao resultado</li>
+        <li>Bônus: 10 prompts prontos + guia de skills</li>
+        <li>Folha de cola e mini dicionário</li>
+        <li>Acesso imediato depois do pagamento</li>
+      </ul>
+      <a class="btn" href="#" data-checkout>Quero o Code sem codar</a>
+      <p class="mini">Pagamento seguro pela plataforma de checkout</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="garantia">
+      <div class="sel">7d</div>
+      <div>
+        <h3 style="font-size:1.15rem;margin-bottom:4px">Garantia de 7 dias</h3>
+        <p>Se o material não for o que você esperava, peça o reembolso em até 7 dias após a compra, direto pela plataforma de pagamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Perguntas <em>frequentes</em></h2>
+
+    <details>
+      <summary>Preciso saber programar?</summary>
+      <p>Não. O material foi escrito para quem nunca programou. Você aprende a pedir e a conferir; o Claude escreve o código.</p>
+    </details>
+    <details>
+      <summary>Preciso pagar alguma coisa além do PDF?</summary>
+      <p>Pra usar o Claude Code (a parte 3 do material), é preciso um plano pago do Claude, feito direto com a Anthropic. O PDF mostra os planos e ajuda a escolher. A Parte 1 e o treino de pedidos no chat funcionam no plano gratuito.</p>
+    </details>
+    <details>
+      <summary>Funciona no Windows e no Mac?</summary>
+      <p>Sim. A instalação é explicada passo a passo para os dois sistemas.</p>
+    </details>
+    <details>
+      <summary>Como recebo o material?</summary>
+      <p>Logo após a confirmação do pagamento, você recebe o acesso para baixar o PDF.</p>
+    </details>
+    <details>
+      <summary>Isso é um material oficial da Anthropic?</summary>
+      <p>Não. É um material independente, sem vínculo com a Anthropic. Claude e Claude Code são marcas da Anthropic.</p>
+    </details>
+    <details>
+      <summary>Preços e telas podem mudar?</summary>
+      <p>Podem. Planos, preços e telas foram conferidos em dezembro de 2026 e o material orienta a conferir sempre no site oficial.</p>
+    </details>
+
+    <a class="btn" href="#" data-checkout style="margin-top:22px">Quero o Code sem codar por R$ 19,90</a>
+
+    <p class="aviso">Material independente, sem vínculo com a Anthropic. Claude e Claude Code são marcas da Anthropic. O Mini é um personagem criado para este material. Este produto é educacional e não garante resultados financeiros; o resultado depende da prática de cada pessoa.</p>
+  </div>
+</section>
+
+<div class="fixo"><a class="btn" href="#" data-checkout>Quero por R$ 19,90</a></div>
+
+<script>
+  // COLE AQUI O LINK DO CHECKOUT (Cakto, Kiwify, Hotmart...)
+  var CHECKOUT_URL = "https://pay.cakto.com.br/33wjdev_1465598";
+  document.querySelectorAll('[data-checkout]').forEach(function(a){ a.href = CHECKOUT_URL; });
+</script>
+</body>
+</html>
